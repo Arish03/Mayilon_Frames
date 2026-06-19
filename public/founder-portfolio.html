@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dinesh.S — Accounts & Finance Professional</title>
+<meta name="description" content="Portfolio of Dinesh.S — Accounts & Finance Professional based in Vaniyambadi, Tamil Nadu. Expert in Tally Prime, GST Filing, Payroll & more." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1a6abf;
+    --blue-light: #e6f1fb;
+    --navy: #1a2340;
+    --gold: #d4a900;
+    --white: #ffffff;
+    --off-white: #f8f9fb;
+    --gray-100: #f1f3f6;
+    --gray-300: #c8cdd6;
+    --gray-500: #7a8394;
+    --gray-700: #3f4656;
+    --text: #1a2340;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-500);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--navy);
+    padding: 100px 2rem 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,106,191,0.18) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,169,0,0.1) 0%, transparent 70%);
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 62px);
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 span {
+    color: var(--blue);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: #155799; transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  /* Photo placeholder */
+  .hero-photo {
+    width: 200px;
+    height: 240px;
+    border-radius: var(--radius);
+    border: 2px solid rgba(26,106,191,0.4);
+    background: linear-gradient(135deg, #1e2d50, #1a3a6b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .hero-photo .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 1rem;
+  }
+
+  .hero-photo .photo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(26,106,191,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 2rem;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    color: var(--navy);
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: #fff; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--gray-700);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .personal-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .personal-table tr {
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .personal-table td {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .personal-table td:first-child {
+    color: var(--gray-500);
+    width: 40%;
+    font-weight: 500;
+  }
+
+  .personal-table td:last-child {
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--off-white); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), var(--gold));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+
+  .timeline-card {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .timeline-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 20px rgba(26,106,191,0.08);
+  }
+
+  .timeline-period {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .timeline-role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .timeline-company {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.7;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+
+  #skills .section-title { color: #fff; }
+  #skills .section-eyebrow { color: var(--gold); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .skill-category:hover {
+    border-color: rgba(26,106,191,0.5);
+  }
+
+  .skill-cat-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-cat-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(212,169,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .skill-pill:hover {
+    background: rgba(26,106,191,0.3);
+    color: #fff;
+    border-color: rgba(26,106,191,0.5);
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: #fff; }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .edu-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 20px rgba(26,106,191,0.08);
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+  }
+
+  .edu-degree {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .edu-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .edu-year {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .edu-score {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-700);
+    background: var(--gray-100);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--off-white); }
+
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cert-item {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: var(--blue); }
+
+  .cert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--blue-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+
+  #contact .section-title { color: #fff; }
+  #contact .section-eyebrow { color: var(--gold); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--blue);
+    background: rgba(26,106,191,0.12);
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 2px;
+  }
+
+  .contact-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e1628;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  footer span { color: var(--blue); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-photo { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    section { padding: 60px 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">Dinesh<span>.S</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Accounts & Finance Professional</p>
+      <h1>DINESH.S</h1>
+      <p class="hero-desc">
+        Commerce graduate with hands-on experience in GST filing, Tally Prime, payroll management, and financial accounting — based in Vaniyambadi, Tamil Nadu.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get in touch →</a>
+        <a href="#experience" class="btn-outline">View experience</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- Replace the div below with: <img src="your-photo.jpg" alt="Dinesh.S" /> -->
+      <div class="photo-placeholder">
+        <div class="photo-icon">👤</div>
+        <img src="./images/owner.jpeg" alt="">
+        <span>Add your photo here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow">About me</p>
+    <h2 class="section-title">Who I am</h2>
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p>
+          I am a B.Com graduate with over a year of practical experience in accounting and auditing. I have worked across audit offices and private companies, developing strong expertise in GST compliance, payroll processing, and financial reporting.
+        </p>
+        <p>
+          I am seeking a creative and challenging position where I can contribute my technical, innovative, and logical skills while growing as a finance professional and leader.
+        </p>
+        <p>
+          Currently, I also manage the business operations and digital presence of <strong>Mayilon Frames</strong>, a photo frame retail business in Vaniyambadi — where I apply both my commerce knowledge and technical skills.
+        </p>
+      </div>
+      <div>
+        <table class="personal-table">
+          <tr><td>Date of birth</td><td>18 September 2004</td></tr>
+          <tr><td>Age</td><td>22 years</td></tr>
+          <tr><td>Gender</td><td>Male</td></tr>
+          <tr><td>Father's name</td><td>Srinivasan</td></tr>
+          <tr><td>Location</td><td>Old Vaniyambadi, Tamil Nadu</td></tr>
+          <tr><td>Address</td><td>2/38 Eswaran Kovil Street, Devasthanam, Old Vaniyambadi</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-eyebrow">Work history</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline fade-up">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <p class="timeline-period">June 2025 – January 2026</p>
+          <p class="timeline-role">Accounts Executive</p>
+          <p class="timeline-company">Adheshwar Agro Dairy Product Pvt. Ltd. — Vaniyambadi</p>
+          <p class="timeline-desc">Handled daily accounts, maintained sales and purchase records, managed GST invoicing and filing, processed payroll including ESI & PF, and prepared balance sheets and trial balance entries for the dairy manufacturing unit.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <p class="timeline-period">June 2024 – June 2025</p>
+          <p class="timeline-role">Accounts Assistant</p>
+          <p class="timeline-company">V. Krishnan & Co. (Audit Office) — Vaniyambadi</p>
+          <p class="timeline-desc">Assisted in auditing client accounts, maintained daily financial records, supported GST filing (GSTR-1, GSTR-2, B2B, B2C, HSN), and handled TDS computations and e-way bill generation for multiple client accounts.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow">What I know</p>
+    <h2 class="section-title">Technical skills</h2>
+    <div class="skills-grid fade-up">
+
+      <div class="skill-category">
+        <p class="skill-cat-title">
+          <span class="skill-cat-icon">📊</span>
+          Accounting software
+        </p>
+        <ul class="skill-list">
+          <li class="skill-pill">Tally Prime</li>
+          <li class="skill-pill">Front Accounting</li>
+          <li class="skill-pill">MS Excel</li>
+          <li class="skill-pill">MS Word</li>
+        </ul>
+      </div>
+
+      <div class="skill-category">
+        <p class="skill-cat-title">
+          <span class="skill-cat-icon">🧾</span>
+          GST & Tax
+        </p>
+        <ul class="skill-list">
+          <li class="skill-pill">GST Filing</li>
+          <li class="skill-pill">GSTR-1 & GSTR-2</li>
+          <li class="skill-pill">B2B & B2C</li>
+          <li class="skill-pill">HSN Codes</li>
+          <li class="skill-pill">CGST & SGST</li>
+          <li class="skill-pill">IGST</li>
+          <li class="skill-pill">E-Way Bills</li>
+          <li class="skill-pill">TDS</li>
+        </ul>
+      </div>
+
+      <div class="skill-category">
+        <p class="skill-cat-title">
+          <span class="skill-cat-icon">💰</span>
+          Payroll & Finance
+        </p>
+        <ul class="skill-list">
+          <li class="skill-pill">Payroll Statements</li>
+          <li class="skill-pill">Salary Processing</li>
+          <li class="skill-pill">ESI & PF</li>
+          <li class="skill-pill">Balance Sheet</li>
+          <li class="skill-pill">Trial Balance</li>
+          <li class="skill-pill">Adjustment Entries</li>
+        </ul>
+      </div>
+
+      <div class="skill-category">
+        <p class="skill-cat-title">
+          <span class="skill-cat-icon">📦</span>
+          Inventory & Billing
+        </p>
+        <ul class="skill-list">
+          <li class="skill-pill">Purchase & Sales</li>
+          <li class="skill-pill">Invoice Raising</li>
+          <li class="skill-pill">Bill-wise Details</li>
+          <li class="skill-pill">Manufacturing Journal</li>
+          <li class="skill-pill">BOM Entry</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-eyebrow">Academic background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid fade-up">
+
+      <div class="edu-card">
+        <p class="edu-degree">Bachelor of Commerce (B.Com)</p>
+        <p class="edu-school">Islamiah Boy's College (Autonomous), Vaniyambadi</p>
+        <div class="edu-meta">
+          <span class="edu-year">2021 – 2024</span>
+          <span class="edu-score">65%</span>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <p class="edu-degree">Higher Secondary Certificate (HSC)</p>
+        <p class="edu-school">Islamiah Boy's Higher Secondary School, Vaniyambadi</p>
+        <div class="edu-meta">
+          <span class="edu-year">2020 – 2021</span>
+          <span class="edu-score">75%</span>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <p class="edu-degree">SSLC (Class 10)</p>
+        <p class="edu-school">Islamiah Boy's Higher Secondary School, Vaniyambadi</p>
+        <div class="edu-meta">
+          <span class="edu-year">2018 – 2019</span>
+          <span class="edu-score">65%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-eyebrow">Extra qualifications</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-list fade-up">
+
+      <div class="cert-item">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <p class="cert-name">IIT Bombay Front Accounting Certification</p>
+          <p class="cert-issuer">Conducted at Islamiah College (Autonomous), Vaniyambadi</p>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <p class="cert-name">Bachelor of Computer Application (BCA)</p>
+          <p class="cert-issuer">Islamiah College (Autonomous), Vaniyambadi</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">Get in touch</p>
+    <h2 class="section-title">Contact me</h2>
+    <div class="contact-grid fade-up">
+
+      <a class="contact-card" href="tel:+918190012016">
+        <div class="contact-icon" style="background: rgba(26,106,191,0.2);">📞</div>
+        <div>
+          <p class="contact-label">Phone</p>
+          <p class="contact-value">8190012016</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="https://wa.me/918190012016" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon" style="background: rgba(37,211,102,0.15);">💬</div>
+        <div>
+          <p class="contact-label">WhatsApp</p>
+          <p class="contact-value">8190012016</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="mailto:arish.s2002@gmail.com">
+        <div class="contact-icon" style="background: rgba(212,169,0,0.15);">✉️</div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">arish.s2002@gmail.com</p>
+        </div>
+      </a>
+
+      <div class="contact-card">
+        <div class="contact-icon" style="background: rgba(255,255,255,0.08);">📍</div>
+        <div>
+          <p class="contact-label">Location</p>
+          <p class="contact-value">Vaniyambadi, Tamil Nadu</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Dinesh.S — All rights reserved · Built for <span>Mayilon Frames</span></p>
+</footer>
+
+<!-- SCROLL ANIMATION SCRIPT -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
