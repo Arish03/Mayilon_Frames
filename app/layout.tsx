@@ -91,6 +91,32 @@ export default function RootLayout({
             `,
           }}
         />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "name": "Mayilon Frames",
+              "description": "Premium photo frame shop in Vaniyambadi offering single, collage, wall, tabletop and custom size frames.",
+              "url": "https://www.mayilonframes.in",
+              "telephone": "+918608806901",
+              "email": "info@mayilonframes.in",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Near Sakthi Cinemas, Cutchery Road",
+                "addressLocality": "Vaniyambadi",
+                "addressRegion": "Tamil Nadu",
+                "postalCode": "635751",
+                "addressCountry": "IN"
+              },
+              "openingHours": "Mo-Sa 09:00-19:00",
+              "image": "https://www.mayilonframes.in/images/logo-icon.png",
+              "priceRange": "₹₹"
+            })
+          }}
+        />
       </head>
 
       <body

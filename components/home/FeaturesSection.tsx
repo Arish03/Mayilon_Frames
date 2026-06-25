@@ -20,7 +20,7 @@ const features = [
   },
   {
     icon: Truck,
-    title: "Local Delivery Available",
+    title: "Delivery Available",
     description:
       "We deliver across Vaniyambadi and nearby areas. Order in-store or contact us directly.",
     color: "from-brand-navy to-brand-blue",
